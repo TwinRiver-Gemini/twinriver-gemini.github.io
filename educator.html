@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educator Dashboard - QuizMaster</title>
+    <link rel="stylesheet" href="educator-style.css">
+</head>
+<body>
+    <!-- Background Music Toggle -->
+    <div class="music-control" id="musicControl" title="Toggle Music">
+        <span id="musicIcon">🔇</span>
+    </div>
+    
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_4c99a4e105.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- Dashboard Home Screen -->
+        <div id="dashboardScreen" class="screen active">
+            <header class="page-header">
+                <h1>👨‍🏫 Educator Dashboard</h1>
+                <a href="index.html" class="btn-home">← Home</a>
+            </header>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-card" onclick="showScreen('createScreen')">
+                    <div class="card-icon">📝</div>
+                    <h2>Create Quiz</h2>
+                    <p>Design custom quizzes with your own questions and answers</p>
+                </div>
+
+                <div class="dashboard-card" onclick="showScreen('myQuizzesScreen')">
+                    <div class="card-icon">📚</div>
+                    <h2>My Quizzes</h2>
+                    <p>View, edit, and manage all your saved quizzes</p>
+                </div>
+
+                <div class="dashboard-card" onclick="showScreen('launchScreen')">
+                    <div class="card-icon">🚀</div>
+                    <h2>Launch Session</h2>
+                    <p>Start a live quiz session for your students</p>
+                </div>
+
+                <div class="dashboard-card" onclick="showScreen('resultsScreen')">
+                    <div class="card-icon">📊</div>
+                    <h2>View Results</h2>
+                    <p>Analyze student performance and session statistics</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Quiz Screen -->
+        <div id="createScreen" class="screen">
+            <header class="page-header">
+                <h1>Create New Quiz</h1>
+                <button onclick="showScreen('dashboardScreen')" class="btn-back">← Back to Dashboard</button>
+            </header>
+
+            <div class="quiz-builder">
+                <div class="quiz-info-section">
+                    <input type="text" id="quizTitle" placeholder="Enter Quiz Title" class="input-large">
+                    <textarea id="quizDescription" placeholder="Quiz Description (optional)" rows="2"></textarea>
+                    
+                    <div class="settings-row">
+                        <select id="quizDifficulty" class="select-input">
+                            <option value="easy">⏱️ Easy (10 seconds per question)</option>
+                            <option value="medium" selected>⏱️ Medium (7 seconds per question)</option>
+                            <option value="hard">⏱️ Hard (5 seconds per question)</option>
+                        </select>
+                        
+                        <select id="quizCategory" class="select-input">
+                            <option value="general">📖 General Knowledge</option>
+                            <option value="science">🔬 Science</option>
+                            <option value="history">📜 History</option>
+                            <option value="geography">🌍 Geography</option>
+                            <option value="math">➕ Mathematics</option>
+                            <option value="literature">📚 Literature</option>
+                            <option value="technology">💻 Technology</option>
+                            <option value="sports">⚽ Sports</option>
+                            <option value="other">🎯 Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="question-section">
+                    <h3>Questions List</h3>
+                    <div id="questionsList" class="questions-list"></div>
+                    
+                    <div class="question-form">
+                        <h4>Add New Question</h4>
+                        <textarea id="questionText" placeholder="Enter your question..." rows="3"></textarea>
+                        
+                        <div class="answers-input-grid">
+                            <input type="text" id="answer1" placeholder="Answer 1" class="answer-input answer-1">
+                            <input type="text" id="answer2" placeholder="Answer 2" class="answer-input answer-2">
+                            <input type="text" id="answer3" placeholder="Answer 3" class="answer-input answer-3">
+                            <input type="text" id="answer4" placeholder="Answer 4" class="answer-input answer-4">
+                        </div>
+                        
+                        <select id="correctAnswer" class="select-input">
+                            <option value="0">✓ Answer 1 is correct</option>
+                            <option value="1">✓ Answer 2 is correct</option>
+                            <option value="2">✓ Answer 3 is correct</option>
+                            <option value="3">✓ Answer 4 is correct</option>
+                        </select>
+                        
+                        <button onclick="addQuestion()" class="btn-add-question">➕ Add Question</button>
+                    </div>
+                </div>
+
+                <button onclick="saveQuiz()" class="btn-save-quiz">💾 Save Quiz</button>
+            </div>
+        </div>
+
+        <!-- My Quizzes Screen -->
+        <div id="myQuizzesScreen" class="screen">
+            <header class="page-header">
+                <h1>My Quizzes</h1>
+                <button onclick="showScreen('dashboardScreen')" class="btn-back">← Back to Dashboard</button>
+            </header>
+
+            <div id="quizzesList" class="quizzes-container"></div>
+        </div>
+
+        <!-- Launch Session Screen -->
+        <div id="launchScreen" class="screen">
+            <header class="page-header">
+                <h1>Launch Quiz Session</h1>
+                <button onclick="showScreen('dashboardScreen')" class="btn-back">← Back to Dashboard</button>
+            </header>
+
+            <div class="launch-container">
+                <div class="select-quiz-section">
+                    <h3>Select a Quiz to Launch</h3>
+                    <div id="launchQuizList" class="launch-quiz-list"></div>
+                </div>
+
+                <div id="sessionPanel" class="session-panel" style="display: none;">
+                    <div class="session-code-display">
+                        <h2>Session Code</h2>
+                        <div class="code-display" id="sessionCode">XXXX</div>
+                        <p class="session-info">Share this code with your students</p>
+                    </div>
+
+                    <div class="session-status-box">
+                        <h3>Status: <span id="sessionStatus" class="status-badge">Waiting to Start</span></h3>
+                        <p class="question-progress">Question <span id="currentQuestionNum">0</span> of <span id="totalQuestions">0</span></p>
+                    </div>
+
+                    <div class="participants-box">
+                        <h3>👥 Participants (<span id="participantCount">0</span>)</h3>
+                        <div id="participantsList" class="participants-list"></div>
+                    </div>
+
+                    <div class="leaderboard-box">
+                        <h3>🏆 Live Leaderboard</h3>
+                        <div id="liveLeaderboard" class="live-leaderboard"></div>
+                    </div>
+
+                    <div class="session-controls">
+                        <button onclick="startSession()" id="startBtn" class="btn-start">▶️ Start Quiz</button>
+                        <button onclick="nextQuestion()" id="nextBtn" class="btn-next" style="display: none;">➡️ Next Question</button>
+                        <button onclick="endSession()" class="btn-end">❌ End Session</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <header class="page-header">
+                <h1>Session Results</h1>
+                <button onclick="showScreen('dashboardScreen')" class="btn-back">← Back to Dashboard</button>
+            </header>
+
+            <div id="resultsContainer" class="results-container">
+                <p class="no-results">No session results yet. Launch a quiz session to see results here!</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="educator.js"></script>
+</body>
+</html>

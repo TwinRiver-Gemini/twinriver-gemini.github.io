@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - QuizMaster</title>
+    <link rel="stylesheet" href="student-style.css">
+</head>
+<body>
+    <!-- Background Music Toggle -->
+    <div class="music-control" id="musicControl" title="Toggle Music">
+        <span id="musicIcon">🔇</span>
+    </div>
+    
+    <audio id="bgMusic" loop>
+        <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c9eb6c6531.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <!-- Join Screen -->
+        <div id="joinScreen" class="screen active">
+            <div class="join-container">
+                <h1>🎓 Join Quiz Session</h1>
+                <p class="subtitle">Enter your details to start playing</p>
+
+                <div class="join-form">
+                    <div class="input-group">
+                        <label for="studentName">👤 Your Name</label>
+                        <input type="text" id="studentName" placeholder="Enter your name" maxlength="20">
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="sessionCodeInput">🔢 Session Code</label>
+                        <input type="text" id="sessionCodeInput" placeholder="Enter 4-digit code" maxlength="4">
+                    </div>
+                    
+                    <button onclick="joinSession()" class="btn-join">🚀 Join Session</button>
+                </div>
+
+                <a href="index.html" class="link-home">← Back to Home</a>
+            </div>
+        </div>
+
+        <!-- Waiting Screen -->
+        <div id="waitingScreen" class="screen">
+            <div class="waiting-container">
+                <h1>Waiting for Quiz to Start...</h1>
+                <div class="waiting-animation">
+                    <div class="spinner"></div>
+                    <p>⏳</p>
+                </div>
+                <div class="session-details">
+                    <p class="detail-item">📋 Session Code: <span id="displaySessionCode" class="highlight">XXXX</span></p>
+                    <p class="detail-item">👤 Player: <span id="displayPlayerName" class="highlight">Player</span></p>
+                </div>
+                <button onclick="leaveSession()" class="btn-leave">Leave Session</button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="screen">
+            <div class="game-header">
+                <div class="player-info">
+                    <span class="player-name">👤 <span id="gamePlayerName">Player</span></span>
+                    <span class="score-display">Score: <span id="score">0</span></span>
+                </div>
+                
+                <div class="question-info">
+                    <span class="question-counter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span></span>
+                    <div class="timer-bar-container">
+                        <div class="timer-bar" id="timerBar"></div>
+                        <span class="timer-text" id="timerText">10</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h2 id="questionText" class="question-text">Loading question...</h2>
+                <div id="answersGrid" class="answers-grid"></div>
+            </div>
+
+            <div class="streak-display" id="streakDisplay"></div>
+        </div>
+
+        <!-- Interim Leaderboard Screen -->
+        <div id="interimScreen" class="screen">
+            <div class="interim-container">
+                <h1>📊 Current Standings</h1>
+                <div class="question-status">
+                    <p>✅ Question <span id="interimQuestionNum">1</span> Complete!</p>
+                </div>
+                <div id="interimLeaderboard" class="leaderboard-container"></div>
+                <div class="waiting-message">
+                    <p>⏳ Waiting for educator to continue...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Final Results Screen -->
+        <div id="resultsScreen" class="screen">
+            <div class="results-container">
+                <h1>🎉 Quiz Complete!</h1>
+                
+                <div class="final-stats">
+                    <h2 id="finalPlayerName">Player Name</h2>
+                    
+                    <div class="main-score">
+                        <div class="score-value" id="finalScore">0</div>
+                        <div class="score-label">Final Score</div>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="correctAnswers">0</div>
+                            <div class="stat-label">✅ Correct</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="wrongAnswers">0</div>
+                            <div class="stat-label">❌ Wrong</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="accuracy">0%</div>
+                            <div class="stat-label">🎯 Accuracy</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="bestStreak">0</div>
+                            <div class="stat-label">🔥 Best Streak</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="final-leaderboard-section">
+                    <h3>🏆 Final Leaderboard</h3>
+                    <div id="finalLeaderboard" class="leaderboard-container"></div>
+                </div>
+
+                <button onclick="returnToJoin()" class="btn-play-again">🔄 Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="student.js"></script>
+</body>
+</html>
